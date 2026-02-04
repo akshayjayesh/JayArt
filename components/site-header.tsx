@@ -5,11 +5,11 @@ import Link from "next/link"
 import { Menu, X } from "lucide-react"
 
 const links = [
-  { href: "#home", label: "Home" },
-  { href: "#available-works", label: "Available works" },
-  { href: "#portfolio", label: "Portfolio" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
+  { href: "/", label: "Home" },
+  { href: "/availables", label: "Available works" },
+  { href: "/portfolio", label: "Portfolio" },
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ]
 
 export function SiteHeader() {
@@ -20,7 +20,7 @@ export function SiteHeader() {
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 w-full border-b border-border bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <Link href="#home" className="text-sm font-medium tracking-tight md:text-base" onClick={handleNavigate}>
           jaykarun.com
           <span className="sr-only">Go to home</span>
@@ -29,9 +29,9 @@ export function SiteHeader() {
           <ul className="flex items-center gap-6">
             {links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="text-sm hover:underline underline-offset-4">
+                <Link href={link.href} className="text-sm hover:underline underline-offset-4" onClick={handleNavigate}>
                   {link.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -56,16 +56,16 @@ export function SiteHeader() {
             : "hidden border-t border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80 md:hidden"
         }
       >
-        <ul className="flex flex-col gap-3 px-4 py-4">
+        <ul className="flex flex-col gap-3 px-6 py-4">
           {links.map((link) => (
             <li key={link.href}>
-              <a
+              <Link
                 href={link.href}
                 className="block text-sm font-medium"
                 onClick={handleNavigate}
               >
                 {link.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

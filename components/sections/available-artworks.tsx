@@ -34,7 +34,7 @@ const artworks: (Artwork & { imageUrl?: string })[] = [
     alt: "Bright abstract resembling kites in the sky.",
     placeholderQuery: "abstract kites flying bright yellow blue pink",
     imageUrl:
-      "https://cdn.builder.io/api/v1/image/assets%2F9e5464ed21f1499c91aab477b8b54d6e%2F19a06554e5c44d398057ca3724f6e2b4?format=webp",
+      "https://cdn.builder.io/api/v1/image/assets%2Fa85192c0436d4571a8e6190f11f433bd%2F03ab875934364f86be3a366e6678e467",
   },
   {
     title: "Dogs Day",
@@ -81,20 +81,20 @@ export function AvailableArtworks() {
 
   return (
     <section id="available-works" className="section">
-      <div className="mx-auto max-w-6xl px-4">
+      <div className="mx-auto max-w-7xl px-6">
         <h2 className="font-serif text-3xl md:text-4xl tracking-tight text-center">Available Artworks</h2>
         <div className="mt-8 flex justify-center">
-          <div className="grid w-full max-w-4xl grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid w-full max-w-full grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {artworks.map((a, i) => (
-              <article key={`${a.title}-${a.size}`} className="group bg-muted/80 p-3 rounded-md cursor-pointer" onClick={() => openAt(i)}>
+              <article key={`${a.title}-${a.size}`} className="group bg-muted/80 p-4 rounded-md cursor-pointer" onClick={() => openAt(i)}>
                 <img
                   src={a.imageUrl ?? '/placeholder.svg'}
                   alt={a.alt}
-                  className="w-full h-48 object-cover rounded-sm bg-muted"
+                  className="mobile-square-img w-full object-cover rounded-sm bg-muted h-80 sm:h-80"
                 />
-                <div className="mt-3 text-left">
-                  <h3 className="text-base font-medium">{a.title}</h3>
-                  <p className="text-sm text-muted-foreground mt-1">Medium: {a.medium}</p>
+                <div className="mt-4 text-left">
+                  <h3 className="text-lg font-medium">{a.title}</h3>
+                  <p className="text-sm text-muted-foreground mt-2">Medium: {a.medium}</p>
                   <p className="text-sm text-muted-foreground">Size: {a.size}</p>
                 </div>
               </article>

@@ -5,6 +5,7 @@ import { Playfair_Display } from "next/font/google"
 import "./globals.css"
 import { Suspense } from "react"
 import ClientAnalytics from "@/components/client-analytics"
+import PagePadding from "@/components/page-padding"
 
 
 export const metadata: Metadata = {
@@ -24,7 +25,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en">
       {/* use sans for body, expose serif variable for headings */}
       <body className={`font-sans ${GeistSans.variable} ${playfair.variable} antialiased`}>
-        <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
+        <Suspense fallback={<div>Loading...</div>}>
+          <PagePadding>{children}</PagePadding>
+        </Suspense>
         {process.env.NODE_ENV === 'production' && <ClientAnalytics />}
       </body>
     </html>
